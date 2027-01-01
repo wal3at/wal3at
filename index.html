@@ -18,6 +18,49 @@ h2{font-weight:400;color:#d9c3a0;margin:34px 0 12px}
 .grid img{display:block;width:100%;height:90px;margin-bottom:6px}
 ol{text-align:right;padding-right:24px;font-size:19px}
 </style>
+<style>
+*{-webkit-tap-highlight-color:transparent}
+body{user-select:none;-webkit-user-select:none;overflow-x:hidden;background-size:300% 300%;animation:bg 12s ease infinite}
+a:focus,button:focus{outline:0}a:focus-visible,button:focus-visible{outline:3px solid #fff}
+@keyframes bg{50%{background-position:100% 100%}}
+canvas{position:fixed;left:0;top:0;pointer-events:none;z-index:9}
+main{position:relative;z-index:1}
+#sp{position:fixed;inset:0;z-index:20;background:#000;display:flex;flex-direction:column;align-items:center;justify-content:center;animation:out .8s 1.9s cubic-bezier(.7,0,.25,1) forwards}
+#sp img{width:190px;border-radius:46px;box-shadow:0 0 60px #d9c3a099;animation:rise 1.1s cubic-bezier(.2,1.3,.4,1) backwards}
+#sp b{font-weight:400;font-size:50px;color:#d9c3a0;animation:rise .9s .4s cubic-bezier(.2,1.3,.4,1) backwards}
+@keyframes rise{from{transform:translateY(100vh)}}
+@keyframes out{to{transform:translateY(-100%);visibility:hidden}}
+.logo{animation:float 3.5s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-14px) rotate(3deg);box-shadow:0 22px 60px #d9c3a0aa}}
+h1{background:linear-gradient(90deg,#fff,#d9c3a0,#fff,#d9c3a0,#fff);background-size:300%;-webkit-background-clip:text;background-clip:text;color:transparent;line-height:1.7;animation:shine 4s linear infinite}
+@keyframes shine{to{background-position:300%}}
+.dl{position:relative;overflow:hidden;animation:pulse 1.8s infinite;transition:scale .12s}
+.dl:active{scale:.93}
+.dl::after{content:"";position:absolute;top:0;bottom:0;width:60px;background:#ffffffaa;transform:skewX(-20deg);animation:sweep 2.6s infinite}
+@keyframes sweep{from{left:-30%}60%,to{left:130%}}
+@keyframes pulse{0%{box-shadow:0 0 0 0 #d9c3a099}100%{box-shadow:0 0 0 22px #d9c3a000}}
+.grid button{font:inherit;font-size:20px;border:0;background:#f3e9d8;color:#000;border-radius:18px;padding:12px;transition:scale .15s,rotate .15s}
+.grid button:active{scale:.92;rotate:-3deg}
+.grid img{display:block;width:100%;height:90px;margin-bottom:6px;pointer-events:none}
+.try{background:#d9c3a014;border:2px solid #d9c3a0;border-radius:26px;box-shadow:0 0 24px #d9c3a044;padding:22px 16px}
+#q{font-size:24px;min-height:90px;display:flex;align-items:center;justify-content:center}
+#q.flip{animation:flip .6s}
+@keyframes flip{from{opacity:0;transform:perspective(700px) rotateY(100deg) scale(.7)}}
+.btn{font:inherit;font-size:20px;border:0;border-radius:14px;padding:12px 22px;margin:8px 4px 0;background:#fff;color:#000}
+.btn:active{scale:.92}
+.rv{opacity:0;transform:translateY(50px) scale(.85);transition:opacity .6s,transform .7s cubic-bezier(.2,1.5,.4,1)}
+.rv.on{opacity:1;transform:none}
+#pop{position:fixed;inset:0;z-index:8;background:#000d;display:none;align-items:center;justify-content:center;padding:24px}
+#pop.on{display:flex}
+#pop>div{background:#15120d;border:2px solid #d9c3a0;border-radius:28px;padding:24px;max-width:360px;font-size:22px;animation:flip .6s}
+#pop img{width:100%;height:120px;background:#f3e9d8;border-radius:18px;padding:10px}
+#snd{position:fixed;left:12px;bottom:12px;z-index:10;margin:0;font-size:16px}
+.shake{animation:shake .4s}@keyframes shake{25%{translate:-10px}75%{translate:10px}}
+@media(prefers-reduced-motion:reduce){*,*::after{animation-iteration-count:1!important;animation-duration:.01s!important;animation-delay:0s!important;transition:none!important}canvas{display:none}}
+</style>
+<div id="sp"><img src="logo.jpg" alt=""><b>ولّعت الگعدة</b></div>
+<div id="pop"><div><img id="pi" alt=""><h2 id="pt"></h2><p id="pd"></p><button class="btn" id="px">تمام</button></div></div>
+<button class="btn" id="snd">صوت 🔊</button>
 <main>
 <img class="logo" src="logo.jpg" alt="">
 <h1>ولّعت الگعدة</h1>
@@ -26,11 +69,51 @@ ol{text-align:right;padding-right:24px;font-size:19px}
 <small>للأندرويد · حوالي ١٠٠ كيلوبايت</small>
 <h2>الألعاب</h2>
 <div class="grid">
-<div><img src="i0.svg" alt="">صراحة لو تحدي</div><div><img src="i1.svg" alt="">برّا السالفة</div>
-<div><img src="i2.svg" alt="">منو أكثر واحد؟</div><div><img src="i3.svg" alt="">القنبلة</div>
-<div><img src="i4.svg" alt="">ممنوع تگولها</div><div><img src="i5.svg" alt="">لو خيّروك</div>
+<button><img src="i0.svg" alt="">صراحة لو تحدي</button>
+<button><img src="i1.svg" alt="">برّا السالفة</button>
+<button><img src="i2.svg" alt="">منو أكثر واحد؟</button>
+<button><img src="i3.svg" alt="">القنبلة</button>
+<button><img src="i4.svg" alt="">ممنوع تگولها</button>
+<button><img src="i5.svg" alt="">لو خيّروك</button>
 </div>
+<small>اضغط على أي لعبة وشوف شلون تنلعب</small>
+<h2>جرّب حظك 🎲</h2>
+<div class="try"><div id="q" aria-live="polite">اختار صراحة لو تحدي</div>
+<button class="btn" data-k="t">صراحة</button><button class="btn" data-k="d">تحدي</button></div>
 <h2>طريقة التنصيب</h2>
 <ol><li>اضغط «حمّل التطبيق»</li><li>افتح الملف من التنزيلات</li><li>إذا طلب، اسمح بالتنصيب من هذا المصدر</li><li>اضغط تثبيت والعب</li></ol>
 </main>
+<script>
+var cv=document.createElement('canvas'),g=cv.getContext('2d'),P=[],COL=['#ffffff','#d9c3a0','#a88f6a','#f3e9d8'];
+document.body.appendChild(cv);
+function size(){cv.width=innerWidth;cv.height=innerHeight}size();addEventListener('resize',size);
+function rnd(n){return Math.random()*n|0}
+for(var i=0;i<45;i++)P.push({x:rnd(innerWidth),y:rnd(innerHeight),vx:Math.random()-.5,vy:-.3-Math.random(),r:1+rnd(4),c:COL[i%4],life:-1});
+function burst(x,y,n,s){while(n--){var a=Math.random()*6.28,v=1+Math.random()*s;P.push({x:x,y:y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-2,r:3+rnd(5),c:COL[n%4],life:50+rnd(40),t:rnd(6)})}}
+(function tick(){g.clearRect(0,0,cv.width,cv.height);P=P.filter(function(p){p.x+=p.vx;p.y+=p.vy;g.fillStyle=p.c;
+if(p.life<0){if(p.y<-5){p.y=cv.height+5;p.x=rnd(cv.width)}g.globalAlpha=.4;g.beginPath();g.arc(p.x,p.y,p.r,0,6.3);g.fill();return true}
+p.vy+=.14;p.vx*=.98;p.t+=.25;g.globalAlpha=Math.min(1,p.life/30);g.fillRect(p.x,p.y,p.r*2,1+p.r*Math.abs(Math.cos(p.t)));return --p.life>0});requestAnimationFrame(tick)})();
+function party(){burst(innerWidth/2,innerHeight*.4,90,9);burst(0,innerHeight*.75,30,10);burst(innerWidth,innerHeight*.75,30,10);var m=document.querySelector('main');m.classList.add('shake');setTimeout(function(){m.classList.remove('shake')},450)}
+var AC,mute=false;
+function tone(f,delay){if(mute)return;var C=window.AudioContext||window.webkitAudioContext;if(!C)return;AC=AC||new C();if(AC.state=='suspended')AC.resume();
+var t=AC.currentTime+(delay||0),o=AC.createOscillator(),v=AC.createGain();o.frequency.value=f;v.gain.setValueAtTime(.0001,t);v.gain.exponentialRampToValueAtTime(.2,t+.012);v.gain.exponentialRampToValueAtTime(.0001,t+.5);o.connect(v);v.connect(AC.destination);o.start(t);o.stop(t+.55)}
+function fanfare(){[523,659,784,1047].forEach(function(f,i){tone(f,i*.09)})}
+var N=[523,587,659,784,880,1047],step=0;
+addEventListener('pointerdown',function(e){burst(e.clientX,e.clientY,12,4)});
+addEventListener('click',function(e){if(e.target.closest('button'))tone(N[step++%6])},true);
+document.getElementById('snd').onclick=function(){mute=!mute;this.textContent=mute?'صامت 🔇':'صوت 🔊'};
+setTimeout(function(){party()},2300);
+document.querySelector('.dl').addEventListener('click',function(){party();fanfare()});
+var io=new IntersectionObserver(function(a){a.forEach(function(x){x.target.classList.toggle('on',x.isIntersecting)})},{threshold:.15});
+document.querySelectorAll('h2,.grid button,.try,li').forEach(function(e,i){e.classList.add('rv');e.style.transitionDelay=(i%2)*.1+'s';io.observe(e)});
+var info=['اختاروا صراحة لو تحدي، والتطبيق يختار منو عليه الدور.','واحد منكم ما يعرف السالفة، وأنتم لازم تكشفوه.','اقرأوا السؤال، عدّوا للثلاثة، وأشّروا سوه.','گول شي من الموضوع وسلّم الموبايل قبل لا تنفجر!','وصّف الكلمة لربعك بدون ما تگولها ولا تگول الممنوعات.','اختيارين صعبين، وكل واحد يدافع عن رأيه.'];
+var pop=document.getElementById('pop');
+document.querySelectorAll('.grid button').forEach(function(b,i){b.onclick=function(){document.getElementById('pi').src='i'+i+'.svg';document.getElementById('pt').textContent=b.textContent;document.getElementById('pd').textContent=info[i];pop.classList.add('on');party()}});
+pop.onclick=function(e){if(e.target==pop||e.target.id=='px')pop.classList.remove('on')};
+var D={t:['شنو أكثر موقف فشّلك؟','منو أكثر واحد بالگعدة تثق بيه؟','شنو آخر چذبة چذبتها؟','شنو أغرب أكلة أكلتها؟','شنو أكثر تطبيق يضيّع وقتك؟','شنو موهبتك اللي محد يعرف بيها؟'],
+d:['قلّد واحد من الگاعدين لحد ما يعرفوه','احچي بالفصحى لحد دورك الجاي','سوّي إعلان تلفزيوني لاستكان الچاي','امشي مثل البطريق دورة كاملة','گول «خيط حرير على حيط خليل» خمس مرات بسرعة','اضحك ضحكة الشرير']},last='',busy=false;
+document.querySelectorAll('[data-k]').forEach(function(b){b.onclick=function(){if(busy)return;busy=true;var a=D[b.dataset.k],q=document.getElementById('q'),n=0;
+(function spin(){q.textContent=a[rnd(a.length)];if(n++<12)return setTimeout(spin,50+n*n);var x;do{x=a[rnd(a.length)]}while(x==last);q.textContent=last=x;q.classList.remove('flip');void q.offsetWidth;q.classList.add('flip');party();fanfare();busy=false})()}});
+</script>
+
 </html>
